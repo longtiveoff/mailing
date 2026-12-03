@@ -3,24 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#07080c">
   <title>Quick Apply — Aryanata Wijaya</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #121215;
-      --surface-field: #18181c;
-      --surface-field-focus: #202026;
-      --text-primary: #fafafa;
-      --text-secondary: #a1a1aa;
-      --text-placeholder: #52525b;
-      --yellow: #facc15;
-      --yellow-pressed: #eab308;
+      --bg: #07080c;
+      --bg-secondary: #0d1018;
+      --card: rgba(20, 24, 34, 0.72);
+      --card-solid: #141822;
+      --card-hover: rgba(28, 34, 48, 0.88);
+      --surface-field: rgba(7, 8, 12, 0.85);
+      --surface-field-focus: rgba(7, 8, 12, 1);
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+      --text-placeholder: #6b7280;
+      --gold: #FFD51E;
+      --gold-amber: #ffae00;
+      --gold-light: #fff099;
+      --gold-hover: #ffe55c;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-highlight: rgba(255, 255, 255, 0.16);
     }
 
     * {
@@ -31,18 +38,48 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    ::selection {
+      background: var(--gold);
+      color: #07080c;
+    }
+
     html, body {
       height: 100dvh;
       overflow: hidden;
       background-color: var(--bg);
       color: var(--text-primary);
-      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
       display: flex;
       justify-content: center;
       padding: 18px 16px 20px;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, #161c2e 0%, #07080c 80%);
+      pointer-events: none;
+      z-index: -1;
+      transform: translateZ(0);
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      background-size: 28px 28px;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+      transform: translateZ(0);
     }
 
     .app-shell {
@@ -53,6 +90,8 @@
       flex-direction: column;
       gap: 14px;
       overflow: hidden;
+      position: relative;
+      z-index: 2;
     }
 
     .header {
@@ -60,44 +99,74 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      background: rgba(7, 8, 12, 0.76);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--border);
+      border-top: 1px solid var(--border-highlight);
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4);
     }
 
     .brand-text h1 {
       font-size: 17px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.2;
       color: var(--text-primary);
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .brand-text h1::after {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background-color: var(--gold);
+      margin-left: 5px;
+      border-radius: 2px;
+      box-shadow: 0 0 12px rgba(255, 213, 30, 0.75);
     }
 
     .brand-text span {
+      display: block;
       font-size: 12px;
       color: var(--text-secondary);
       font-weight: 400;
+      margin-top: 2px;
     }
 
     .time-pill {
-      background: var(--surface);
+      background: rgba(255, 213, 30, 0.08);
+      border: 1px solid rgba(255, 213, 30, 0.28);
       padding: 7px 13px;
-      border-radius: 10px;
+      border-radius: 999px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
-      color: var(--yellow);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      color: var(--gold);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      min-width: 82px;
+      text-align: center;
     }
 
     .card {
       flex: 1;
       min-height: 0;
-      background: var(--surface);
-      border-radius: 18px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-top: 1px solid var(--border-highlight);
+      border-radius: 20px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
       overflow: hidden;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
     }
 
     .field-group {
@@ -126,7 +195,7 @@
     }
 
     .greeting-tag {
-      color: var(--yellow);
+      color: var(--gold);
       text-transform: none;
       letter-spacing: 0;
       font-weight: 600;
@@ -136,6 +205,7 @@
     .text-input {
       width: 100%;
       background: var(--surface-field);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 12px;
       padding: 11px 14px;
       outline: none;
@@ -144,7 +214,7 @@
       font-size: 13.5px;
       font-weight: 500;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
 
     .text-input::placeholder {
@@ -153,8 +223,9 @@
     }
 
     .text-input:focus {
+      border-color: var(--gold);
       background: var(--surface-field-focus);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 0 4px rgba(255, 213, 30, 0.14);
     }
 
     .preview-box {
@@ -164,26 +235,31 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       background: var(--surface-field);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
       font-size: 12.5px;
       line-height: 1.65;
-      color: #e4e4e7;
+      color: #e5e7eb;
       white-space: pre-line;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.4);
     }
 
     .preview-box::-webkit-scrollbar {
-      width: 4px;
+      width: 5px;
+    }
+
+    .preview-box::-webkit-scrollbar-track {
+      background: transparent;
     }
 
     .preview-box::-webkit-scrollbar-thumb {
-      background: #2e2e36;
+      background: linear-gradient(180deg, var(--gold), var(--gold-amber));
       border-radius: 999px;
     }
 
     .highlight-greeting {
-      color: var(--yellow);
+      color: var(--gold);
       font-weight: 600;
     }
 
@@ -199,20 +275,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: var(--yellow);
-      color: #09090b;
+      background: linear-gradient(135deg, #ffe55c 0%, #FFD51E 60%, #f5be00 100%);
+      color: #090a0f;
       text-decoration: none;
       font-size: 15px;
       font-weight: 700;
-      padding: 14px 20px;
-      border-radius: 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
-      transition: transform 0.12s ease, background-color 0.12s ease;
+      padding: 13px 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(255, 213, 30, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #fff08a 0%, #FFD51E 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(255, 213, 30, 0.35);
     }
 
     .btn-primary:active {
       transform: scale(0.98);
-      background-color: var(--yellow-pressed);
     }
 
     .btn-secondary {
@@ -220,21 +301,29 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: var(--surface);
-      color: var(--yellow);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
       font-family: 'Poppins', sans-serif;
       font-size: 13px;
       font-weight: 600;
       padding: 12px 16px;
       border-radius: 12px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
-      transition: transform 0.12s ease, background-color 0.12s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 213, 30, 0.35);
+      color: var(--gold);
     }
 
     .btn-secondary:active {
       transform: scale(0.98);
-      background-color: var(--surface-field);
     }
   </style>
 </head>
@@ -245,7 +334,7 @@
         <h1>Quick Apply</h1>
         <span>Aryanata Wijaya</span>
       </div>
-      <div class="time-pill" id="clockText">--:--</div>
+      <div class="time-pill" id="clockText">--:--:--</div>
     </header>
 
     <section class="card">
@@ -291,10 +380,14 @@
     const mailBtn = document.getElementById("mailBtn");
     const copyBtn = document.getElementById("copyBtn");
 
+    let lastGreeting = "";
+    let lastBody = "";
+
     function getGreetingData() {
       const now = new Date();
       const jam = now.getHours();
       const menit = String(now.getMinutes()).padStart(2, "0");
+      const detik = String(now.getSeconds()).padStart(2, "0");
       const jamStr = String(jam).padStart(2, "0");
 
       let greeting = "Good Evening";
@@ -306,7 +399,7 @@
 
       return {
         greeting,
-        timeFormatted: `${jamStr}:${menit}`
+        timeFormatted: `${jamStr}:${menit}:${detik}`
       };
     }
 
@@ -337,13 +430,17 @@ https://linkedin.com/in/aryanatawijaya`;
       const rawBody = getEmailBody(greeting);
 
       clockText.textContent = timeFormatted;
-      greetingBadge.textContent = greeting;
 
-      const highlightedBody = rawBody.replace(
-        `${greeting} HR team`,
-        `<span class="highlight-greeting">${greeting} HR team</span>`
-      );
-      bodyPreview.innerHTML = highlightedBody;
+      if (greeting !== lastGreeting || rawBody !== lastBody) {
+        lastGreeting = greeting;
+        lastBody = rawBody;
+
+        greetingBadge.textContent = greeting;
+        bodyPreview.innerHTML = rawBody.replace(
+          `${greeting} HR team`,
+          `<span class="highlight-greeting">${greeting} HR team</span>`
+        );
+      }
 
       mailBtn.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(rawBody)}`;
     }
@@ -370,7 +467,7 @@ https://linkedin.com/in/aryanatawijaya`;
     });
 
     syncUI();
-    setInterval(syncUI, 10000);
+    setInterval(syncUI, 1000);
   </script>
 </body>
 </html>
